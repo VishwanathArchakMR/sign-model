@@ -1,0 +1,26 @@
+# Downloaded upstream models and checkpoints (re-fetch from their sources).
+/models/
+/include_stgcn (1)/include/st_gcn/*.ckpt
+
+# Local environments, caches, and generated runs.
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.py[cod]
+**/.ipynb_checkpoints/
+**/runs/retrained/
+**/runs/signer-pilot/
+**/poses-rebuilt/
+**/reviewed-poses/
+
+# Local credentials and machine-specific settings.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Unreviewed exports and predictions from hosted services.
+/adaption/data/reviewed.jsonl
+/adaption/data/upload.csv
+/adaption/eval/

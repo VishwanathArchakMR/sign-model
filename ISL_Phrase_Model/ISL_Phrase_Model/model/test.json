@@ -1,0 +1,153 @@
+{
+  "n": 12,
+  "correct": 9,
+  "accuracy": 0.75,
+  "macro_f1": 0.7388888888888889,
+  "per_class_f1": {
+    "can_i_help_you": 0.6666666666666666,
+    "can_you_repeat_that_please": 0.8,
+    "could_you_please_talk_slower": 1.0,
+    "hi_how_are_you": 0.8,
+    "thank_you_so_much": 0.5,
+    "what_is_your_phone_number": 0.6666666666666666
+  },
+  "tracking_rejects": 0,
+  "confusion": [
+    [
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0
+    ]
+  ],
+  "split_mode": "clip",
+  "labels": [
+    "can_i_help_you",
+    "can_you_repeat_that_please",
+    "could_you_please_talk_slower",
+    "hi_how_are_you",
+    "thank_you_so_much",
+    "what_is_your_phone_number"
+  ],
+  "columns": [
+    "can_i_help_you",
+    "can_you_repeat_that_please",
+    "could_you_please_talk_slower",
+    "hi_how_are_you",
+    "thank_you_so_much",
+    "what_is_your_phone_number",
+    "tracking_reject"
+  ],
+  "model_sha256": "1fdfc94b4cb042e8ced4b642bf7c074a62c99211a751d5aa7cc2318cad2d721a",
+  "manifest_sha256": "c399d63b9d1d926d089efaeec3bd83c552e504666028280d956a604f7ebd59cd",
+  "examples": [
+    {
+      "clip": "can_i_help_you/02.mp4",
+      "expected": "can_i_help_you",
+      "predicted": "thank_you_so_much"
+    },
+    {
+      "clip": "can_i_help_you/05.mp4",
+      "expected": "can_i_help_you",
+      "predicted": "can_i_help_you"
+    },
+    {
+      "clip": "can_you_repeat_that_please/10.mp4",
+      "expected": "can_you_repeat_that_please",
+      "predicted": "can_you_repeat_that_please"
+    },
+    {
+      "clip": "can_you_repeat_that_please/11.mp4",
+      "expected": "can_you_repeat_that_please",
+      "predicted": "can_you_repeat_that_please"
+    },
+    {
+      "clip": "could_you_please_talk_slower/19.mp4",
+      "expected": "could_you_please_talk_slower",
+      "predicted": "could_you_please_talk_slower"
+    },
+    {
+      "clip": "could_you_please_talk_slower/22.mp4",
+      "expected": "could_you_please_talk_slower",
+      "predicted": "could_you_please_talk_slower"
+    },
+    {
+      "clip": "hi_how_are_you/24.mp4",
+      "expected": "hi_how_are_you",
+      "predicted": "hi_how_are_you"
+    },
+    {
+      "clip": "hi_how_are_you/25.mp4",
+      "expected": "hi_how_are_you",
+      "predicted": "hi_how_are_you"
+    },
+    {
+      "clip": "thank_you_so_much/34.mp4",
+      "expected": "thank_you_so_much",
+      "predicted": "thank_you_so_much"
+    },
+    {
+      "clip": "thank_you_so_much/36.mp4",
+      "expected": "thank_you_so_much",
+      "predicted": "hi_how_are_you"
+    },
+    {
+      "clip": "what_is_your_phone_number/38.mp4",
+      "expected": "what_is_your_phone_number",
+      "predicted": "what_is_your_phone_number"
+    },
+    {
+      "clip": "what_is_your_phone_number/43.mp4",
+      "expected": "what_is_your_phone_number",
+      "predicted": "can_you_repeat_that_please"
+    }
+  ]
+}

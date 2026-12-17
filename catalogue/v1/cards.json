@@ -1,0 +1,12 @@
+{
+  "version": "v1-draft",
+  "review_status": "awaiting_fluent_isl_review",
+  "cards": [
+    {"id":"can_i_help_you","meaning":"The speaker offers help to the addressee.","exclude":"A request for the addressee to help the speaker.","captions":{"en":"Can I help you?","kn":null,"hi":null},"caption_review_status":"unreviewed","playback_video":null,"playback_review_status":"unreviewed"},
+    {"id":"can_you_repeat_that_please","meaning":"A polite request to repeat the immediately preceding utterance.","exclude":"A request to repeat a specific item such as an address.","captions":{"en":"Can you repeat that, please?","kn":null,"hi":null},"caption_review_status":"unreviewed","playback_video":null,"playback_review_status":"unreviewed"},
+    {"id":"could_you_please_talk_slower","meaning":"The speaker wants the addressee to speak more slowly.","exclude":"A request to walk or perform another action more slowly.","captions":{"en":"Could you please talk slower?","kn":null,"hi":null},"caption_review_status":"unreviewed","playback_video":null,"playback_review_status":"unreviewed"},
+    {"id":"hi_how_are_you","meaning":"A conversational greeting and inquiry about the addressee.","exclude":"An inquiry about another person.","captions":{"en":"Hi, how are you?","kn":null,"hi":null},"caption_review_status":"unreviewed","playback_video":null,"playback_review_status":"unreviewed"},
+    {"id":"thank_you_so_much","meaning":"The speaker expresses strong gratitude to the addressee.","exclude":"A request for someone else to be thanked.","captions":{"en":"Thank you so much.","kn":null,"hi":null},"caption_review_status":"unreviewed","playback_video":null,"playback_review_status":"unreviewed"},
+    {"id":"what_is_your_phone_number","meaning":"A request for the addressee's own phone number.","exclude":"An offer of the speaker's number or a request for a third person's number.","captions":{"en":"What is your phone number?","kn":null,"hi":null},"caption_review_status":"unreviewed","playback_video":null,"playback_review_status":"unreviewed"}
+  ]
+}

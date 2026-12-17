@@ -1,0 +1,7 @@
+{
+  "version": "v1-draft",
+  "policy": "Keep translations, paraphrases and contrastive near misses of one seed in the same split. Author development and private test families independently before generating training expansions.",
+  "families": {"offer_help_roles":"train","repeat_object":"train","slower_action":"train","unresolved_reference":"train"},
+  "development_families": [],
+  "private_test_families": []
+}

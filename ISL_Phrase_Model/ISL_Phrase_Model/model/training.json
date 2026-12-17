@@ -1,0 +1,325 @@
+{
+  "seed": 2026,
+  "head_epochs": 80,
+  "tune_epochs": 6,
+  "split_mode": "clip",
+  "base_sha256": "4431c46087b2f71a824274a4654179e7bcc7d443cbc60bb95d12a9f11361c7ef",
+  "device": "cpu",
+  "manifest_sha256": "c399d63b9d1d926d089efaeec3bd83c552e504666028280d956a604f7ebd59cd",
+  "tracked_counts": {
+    "train": 24,
+    "validation": 6
+  },
+  "rejected_tracking": [],
+  "selection_rule": "highest validation macro F1, then lowest tracked validation cross-entropy",
+  "selected": {
+    "pooling": "ordered",
+    "stage": "frozen_encoder",
+    "epoch": 49,
+    "validation": {
+      "n": 6,
+      "correct": 4,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.611111111111111,
+      "per_class_f1": {
+        "can_i_help_you": 1.0,
+        "can_you_repeat_that_please": 0.6666666666666666,
+        "could_you_please_talk_slower": 0.0,
+        "hi_how_are_you": 1.0,
+        "thank_you_so_much": 1.0,
+        "what_is_your_phone_number": 0.0
+      },
+      "tracking_rejects": 0,
+      "confusion": [
+        [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "validation_cross_entropy_on_tracked": 1.2564961910247803
+  },
+  "candidates": [
+    {
+      "pooling": "mean",
+      "stage": "frozen_encoder",
+      "epoch": 60,
+      "validation": {
+        "n": 6,
+        "correct": 4,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.5555555555555555,
+        "per_class_f1": {
+          "can_i_help_you": 1.0,
+          "can_you_repeat_that_please": 0.6666666666666666,
+          "could_you_please_talk_slower": 0.0,
+          "hi_how_are_you": 1.0,
+          "thank_you_so_much": 0.6666666666666666,
+          "what_is_your_phone_number": 0.0
+        },
+        "tracking_rejects": 0,
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "validation_cross_entropy_on_tracked": 1.3328660726547241
+    },
+    {
+      "pooling": "ordered",
+      "stage": "frozen_encoder",
+      "epoch": 49,
+      "validation": {
+        "n": 6,
+        "correct": 4,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.611111111111111,
+        "per_class_f1": {
+          "can_i_help_you": 1.0,
+          "can_you_repeat_that_please": 0.6666666666666666,
+          "could_you_please_talk_slower": 0.0,
+          "hi_how_are_you": 1.0,
+          "thank_you_so_much": 1.0,
+          "what_is_your_phone_number": 0.0
+        },
+        "tracking_rejects": 0,
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "validation_cross_entropy_on_tracked": 1.2564961910247803
+    },
+    {
+      "pooling": "ordered",
+      "stage": "last_block",
+      "epoch": 1,
+      "validation": {
+        "n": 6,
+        "correct": 4,
+        "accuracy": 0.6666666666666666,
+        "macro_f1": 0.611111111111111,
+        "per_class_f1": {
+          "can_i_help_you": 1.0,
+          "can_you_repeat_that_please": 0.6666666666666666,
+          "could_you_please_talk_slower": 0.0,
+          "hi_how_are_you": 1.0,
+          "thank_you_so_much": 1.0,
+          "what_is_your_phone_number": 0.0
+        },
+        "tracking_rejects": 0,
+        "confusion": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "validation_cross_entropy_on_tracked": 1.2664268016815186
+    }
+  ]
+}
