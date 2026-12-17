@@ -1,0 +1,13 @@
+{
+  "version": "v2-proposed",
+  "review_status": "awaiting_fluent_isl_review",
+  "note": "These output IDs are proposed aliases. No playback asset is approved by this file. Keep the v1 phrase IDs used by the trained visual model unchanged.",
+  "signs": [
+    {"sign_id": "OFFER_HELP", "visual_phrase_id": "can_i_help_you", "proposed_meaning": "The speaker offers help to the addressee.", "meaning_review_status": "pending", "playback_review_status": "pending"},
+    {"sign_id": "REQUEST_REPEAT", "visual_phrase_id": "can_you_repeat_that_please", "proposed_meaning": "The speaker asks the addressee to repeat the preceding utterance.", "meaning_review_status": "pending", "playback_review_status": "pending"},
+    {"sign_id": "SPEAK_SLOWLY", "visual_phrase_id": "could_you_please_talk_slower", "proposed_meaning": "The speaker asks the addressee to speak more slowly.", "meaning_review_status": "pending", "playback_review_status": "pending"},
+    {"sign_id": "GREETING", "visual_phrase_id": "hi_how_are_you", "proposed_meaning": "Greeting and inquiry about the addressee, as labeled in v1. The new brief proposes Hello only; equivalence is unresolved.", "meaning_review_status": "meaning_conflict", "playback_review_status": "pending"},
+    {"sign_id": "THANK_YOU", "visual_phrase_id": "thank_you_so_much", "proposed_meaning": "Strong gratitude to the addressee, as labeled in v1. Whether plain thanks is equivalent needs review.", "meaning_review_status": "meaning_conflict", "playback_review_status": "pending"},
+    {"sign_id": "ASK_PHONE_NUMBER", "visual_phrase_id": "what_is_your_phone_number", "proposed_meaning": "The speaker asks for the addressee's own phone number.", "meaning_review_status": "pending", "playback_review_status": "pending"}
+  ]
+}
