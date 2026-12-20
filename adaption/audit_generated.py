@@ -2,10 +2,14 @@
 import argparse
 import csv
 import json
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
-from selection import validate
+if __package__:
+    from .selection import validate
+else:
+    from selection import validate
 
 
 def detect_language(text):
@@ -22,14 +26,25 @@ def audit(path):
     issues = []
     with Path(path).open(encoding='utf-8-sig', newline='') as handle:
         reader = csv.DictReader(handle)
-        if not {'prompt', 'completion'} <= set(reader.fieldnames or []):
+        headers = reader.fieldnames or []
+        if len(headers) != len(set(headers)) or not {'prompt', 'completion'} <= set(headers):
             raise ValueError('Expected prompt and completion columns')
         for number, row in enumerate(reader, 2):
+            counts['rows'] += 1
+            if None in row or any(value is None for value in row.values()):
+                counts['invalid:malformed_csv_row'] += 1
+                if len(issues) < 25:
+                    issues.append({'line': number, 'issue': 'malformed_csv_row'})
+                continue
             prompt = row['prompt'] or ''
             completion = row['completion'] or ''
-            counts['rows'] += 1
+            if not prompt.strip():
+                counts['invalid:empty_prompt'] += 1
+                if len(issues) < 25:
+                    issues.append({'line': number, 'issue': 'empty_prompt'})
+                continue
             counts['language:' + detect_language(prompt)] += 1
-            normalized = ' '.join(prompt.casefold().split())
+            normalized = ' '.join(unicodedata.normalize('NFC', prompt).casefold().split())
             if normalized in seen:
                 counts['duplicate_prompts'] += 1
                 if len(issues) < 25:
@@ -39,7 +54,7 @@ def audit(path):
             if error:
                 counts['invalid:' + error] += 1
                 if len(issues) < 25:
-                    issues.append({'line': number, 'issue': error, 'completion': completion[:160]})
+                    issues.append({'line': number, 'issue': error})
             else:
                 counts['action:' + decision['action']] += 1
                 if decision['phrase_id']:
