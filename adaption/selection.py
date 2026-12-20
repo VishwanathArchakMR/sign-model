@@ -2,6 +2,8 @@
 import argparse
 import csv
 import json
+import os
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,18 +89,39 @@ def make_upload(source, destination):
             approved.append(row)
     if not approved:
         raise ValueError("No reviewer-approved training rows; refusing empty upload")
-    with Path(destination).open("w", encoding="utf-8", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=["prompt", "completion"])
-        writer.writeheader()
-        for row in approved:
-            if row["catalogue_version"] != data["version"]:
-                raise ValueError("Stale catalogue for " + row["example_id"])
-            decision = {"action": row["expected_action"], "phrase_id": row["expected_phrase_id"]}
-            parsed, error = validate(json.dumps(decision), data)
-            if error:
-                raise ValueError(row["example_id"] + ": " + error)
-            writer.writerow({"prompt": render(row["message"], row["language"], data),
-                             "completion": json.dumps(parsed, ensure_ascii=False, separators=(",", ":"))})
+    prepared = []
+    prompts = set()
+    for row in approved:
+        if row["catalogue_version"] != data["version"]:
+            raise ValueError("Stale catalogue for " + row["example_id"])
+        decision = {"action": row["expected_action"], "phrase_id": row["expected_phrase_id"]}
+        parsed, error = validate(json.dumps(decision), data)
+        if error:
+            raise ValueError(row["example_id"] + ": " + error)
+        if not isinstance(row["message"], str) or not row["message"].strip():
+            raise ValueError("Empty message for " + row["example_id"])
+        prompt = render(row["message"], row["language"], data)
+        if prompt in prompts:
+            raise ValueError("Duplicate training prompt for " + row["example_id"])
+        prompts.add(prompt)
+        prepared.append({"prompt": prompt,
+                         "completion": json.dumps(parsed, ensure_ascii=False, separators=(",", ":"))})
+    target = Path(destination)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                         dir=target.parent, prefix=f".{target.name}.",
+                                         suffix=".tmp", delete=False) as handle:
+            temporary = Path(handle.name)
+            writer = csv.DictWriter(handle, fieldnames=["prompt", "completion"])
+            writer.writeheader()
+            writer.writerows(prepared)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, target)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
 
 
 def score(source):
