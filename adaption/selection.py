@@ -56,6 +56,8 @@ def validate(raw, data=None):
         return None, "invalid_json"
     if not isinstance(obj, dict) or set(obj) != {"action", "phrase_id"}:
         return None, "invalid_schema"
+    if type(obj["action"]) is not str:
+        return None, "invalid_decision"
     if obj["action"] == "show_card" and type(obj["phrase_id"]) is str and obj["phrase_id"] in {c["id"] for c in data["cards"]}:
         return obj, None
     if obj["action"] in {"caption_only", "clarify"} and obj["phrase_id"] is None:

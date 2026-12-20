@@ -63,12 +63,14 @@ def validate(raw, data=None):
     if not isinstance(obj, dict) or set(obj) != {"action", "sign_id", "clarification"}:
         return None, "invalid_schema"
     action, sign_id, clarification = obj["action"], obj["sign_id"], obj["clarification"]
+    if type(action) is not str:
+        return None, "invalid_decision"
     allowed = {s["sign_id"] for s in data["signs"]}
     if action == "PLAY_SIGN" and type(sign_id) is str and sign_id in allowed and clarification is None:
         return obj, None
     if action == "SHOW_CAPTION" and sign_id is None and clarification is None:
         return obj, None
-    if action == "ASK_CLARIFICATION" and sign_id is None and type(clarification) is str and clarification.strip():
+    if action == "ASK_CLARIFICATION" and sign_id is None and type(clarification) is str and 0 < len(clarification.strip()) <= 300:
         return obj, None
     return None, "invalid_decision"
 
@@ -91,7 +93,7 @@ def resolve(raw, original_text, approved_videos=None, data=None):
         return result
     sign = next(s for s in data["signs"] if s["sign_id"] == parsed["sign_id"])
     video = (approved_videos or {}).get(sign["sign_id"])
-    if sign["meaning_review_status"] != "approved" or sign["playback_review_status"] != "approved" or not video:
+    if sign["meaning_review_status"] != "approved" or sign["playback_review_status"] != "approved" or not isinstance(video, str) or not video.strip():
         result["fallback_reason"] = "unapproved_or_missing_video"
         return result
     result.update(action="PLAY_SIGN", sign_id=sign["sign_id"],

@@ -3,7 +3,7 @@ import json
 import unittest
 
 from adaption.release_contract import mapping, render, resolve, validate
-from adaption.selection import catalogue
+from adaption.selection import catalogue, validate as validate_v1
 
 
 class ReleaseContractTests(unittest.TestCase):
@@ -39,6 +39,19 @@ class ReleaseContractTests(unittest.TestCase):
         result = resolve(raw, "Say that again", {"REQUEST_REPEAT": "repeat.mp4"}, data)
         self.assertEqual(result["action"], "PLAY_SIGN")
         self.assertEqual(result["visual_phrase_id"], "can_you_repeat_that_please")
+
+    def test_malformed_actions_fail_closed_without_raising(self):
+        for action in ([], {}, None, 1, True):
+            v1 = json.dumps({"action": action, "phrase_id": None})
+            v2 = json.dumps({"action": action, "sign_id": None, "clarification": None})
+            self.assertIsNotNone(validate_v1(v1)[1])
+            self.assertIsNotNone(validate(v2)[1])
+            self.assertEqual(resolve(v2, "Original")["original_caption"], "Original")
+
+    def test_oversized_clarification_is_rejected(self):
+        raw = json.dumps({"action": "ASK_CLARIFICATION", "sign_id": None, "clarification": "x" * 301})
+        self.assertIsNotNone(validate(raw)[1])
+        self.assertEqual(resolve(raw, "Original")["action"], "SHOW_CAPTION")
 
     def test_romanized_and_mixed_prompts_preserve_message(self):
         for language in ("kn-Latn", "hi-Latn", "mixed"):
