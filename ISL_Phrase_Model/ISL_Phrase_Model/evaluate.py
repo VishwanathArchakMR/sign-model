@@ -6,6 +6,7 @@ from pathlib import Path
 import torch
 from network import LABELS, ROOT, cli_device, load_model
 from pose import digest
+from manifest import verify_manifest
 from records import load_rows, metrics, read_clips
 
 
@@ -20,8 +21,7 @@ def main():
     torch.set_num_threads(2)
     device = cli_device(args.device)
     model, meta = load_model(args.model, device)
-    if digest(args.manifest) != meta["manifest_sha256"]:
-        p.error("Use the exact split manifest used to train this checkpoint")
+    verify_manifest(args.manifest, meta["manifest_sha256"])
     rows = load_rows(args.manifest, meta["split_mode"])
     clips = read_clips(rows, args.poses, {"test"})
     preds = []
@@ -31,7 +31,7 @@ def main():
             preds.append(pred)
     report = metrics([c.label for c in clips], preds)
     report.update(split_mode=meta["split_mode"], labels=LABELS, columns=LABELS+["tracking_reject"],
-                  model_sha256=digest(args.model), manifest_sha256=digest(args.manifest),
+                  model_sha256=digest(args.model), manifest_sha256=meta["manifest_sha256"],
                   examples=[{"clip": c.name, "expected": LABELS[c.label],
                              "predicted": LABELS[y] if y is not None else None}
                             for c, y in zip(clips,preds)])

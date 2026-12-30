@@ -10,6 +10,7 @@ from torch.nn import functional as F
 
 from network import BASE_SHA256, LABELS, PhraseNet, cli_device, pretrained_encoder
 from pose import POSE_VERSION, digest
+from manifest import manifest_hash
 from records import load_rows, metrics, read_clips
 
 
@@ -143,7 +144,7 @@ def main():
             winner, selected = candidate, result
     pack = {"format": 1, "labels": LABELS, "pose": POSE_VERSION, "base_sha256": BASE_SHA256,
             "pooling": winner.pooling, "state": winner.cpu().state_dict(),
-            "selection": selected["stage"], "manifest_sha256": digest(args.manifest),
+            "selection": selected["stage"], "manifest_sha256": manifest_hash(args.manifest),
             "split_mode": args.split_mode}
     torch.save(pack, args.out / "recognizer.pt")
     counts = {s: len(v) for s,v in active.items()}
