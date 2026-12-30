@@ -24,3 +24,7 @@ See [dataset attribution](ISL-CSLTR_Six_Phrases/README.txt) and [upstream notice
 
 ## Roadmap
 Resolve label ambiguity, collect consented signer-identified clips, use signer-disjoint evaluation, test out-of-vocabulary rejection and calibration, review multilingual mappings and playback, then train and benchmark the Adaption text selector. No trained text adapter or validated live assistant is claimed.
+
+## Conversation interface
+
+The [local app](README.md#run-the-conversation-app) separates historical replay, inference over stored landmarks and inference on new browser frames. Camera and file turns use a bounded, resized frame stream. No accuracy estimate is available for this path. Speaker edits stay in the browser and are never training labels. English is the source caption. The other language drafts are separate from the review catalogue. Signed reply playback stays disabled.

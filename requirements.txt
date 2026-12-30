@@ -1,0 +1,2 @@
+# For python run.py --model. Recorded mode uses only the Python standard library.
+-r ISL_Phrase_Model/ISL_Phrase_Model/requirements.txt

@@ -4,14 +4,14 @@ This is a trained, closed-set video classifier. Give it a trimmed video of one c
 
 ## Try a video on Windows
 
-Extract this package to `C:\sign-model\ISL_Phrase_Model`. Open PowerShell there and run the following commands with 64-bit Python 3.12 installed. Leave your existing resource folders beside the model directory.
+From a checkout at `C:\sign-model`, open `C:\sign-model\ISL_Phrase_Model\ISL_Phrase_Model`. Open PowerShell there and run the following commands with 64-bit Python 3.12 installed. Leave your existing resource folders beside the model directory.
 
 ```powershell
-cd C:\sign-model\ISL_Phrase_Model
+cd C:\sign-model\ISL_Phrase_Model\ISL_Phrase_Model
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe predict.py --video "..\ISL-CSLTR_Six_Phrases\could_you_please_talk_slower\19.mp4"
+.\.venv\Scripts\python.exe predict.py --video "..\..\ISL-CSLTR_Six_Phrases\could_you_please_talk_slower\19.mp4"
 ```
 
 The last command runs an actual held-out example. Replace the path with your own trimmed video to try a new signer. The first fresh video run needs internet to download MediaPipe's heavy pose landmark asset. Further video inference can run offline with the installed dependencies and cached asset. Evaluating or retraining from the included landmark cache requires no video download. For Linux, Colab or Kaggle, install the same requirements with Python 3.12 and run commands from this directory. A matching CUDA PyTorch 2.6.0 installation can be used for training.
@@ -66,7 +66,7 @@ python evaluate.py --model runs/retrained/recognizer.pt --out runs/retrained/tes
 python export.py --model runs/retrained/recognizer.pt --out runs/retrained/recognizer.ts
 ```
 
-The included `poses/` contains the 42 cached per-clip features used in this run. To rebuild these from the videos use `python prepare.py --videos "../ISL-CSLTR_Six_Phrases" --out poses-rebuilt` and pass `--poses poses-rebuilt` to training and evaluation. The base loader expects the published checkpoint with SHA-256 `4431c46087b2f71a824274a4654179e7bcc7d443cbc60bb95d12a9f11361c7ef`. If your copy has a different name, point `--base` to that file. The official release is linked in `vendor/NOTICE.md`. The original training YAML is included for provenance. Its old dataset paths are unused.
+The included `poses/` contains the 42 cached per-clip features used in this run. To rebuild these from the videos use `python prepare.py --videos "../../ISL-CSLTR_Six_Phrases" --out poses-rebuilt` and pass `--poses poses-rebuilt` to training and evaluation. The base loader expects the published checkpoint with SHA-256 `4431c46087b2f71a824274a4654179e7bcc7d443cbc60bb95d12a9f11361c7ef`. If your copy has a different name, point `--base` to that file. The official release is linked in `vendor/NOTICE.md`. The original training YAML is included for provenance. Its old dataset paths are unused.
 
 For a stronger evaluation, collect multiple takes of each of the six phrases with verified signer IDs. Keep every session from any one signer in a single split. Create a CSV with the same fields as `data/pilot.csv`, entering a relative video path, one of the six labels, `train`, `validation`, `test`, or `exclude`, the verified signer ID, and the SHA-256 of each video. The original source path and note can be blank for new clips. Each evaluated split needs all six labels. Use the same new manifest in each command:
 

@@ -9,11 +9,47 @@
 
 **A multimodal Indian Sign Language assistant research project — connecting visual signing, captions, and human-confirmed communication.**
 
-[Quick start](#try-the-recognizer) · [Model card](MODEL_CARD.md) · [Architecture](ISL_Unified_Architecture.pdf) · [Adaption](adaption/README.md) · [Developer portfolio](https://github.com/VishwanathArchakMR)
+[Quick start](#run-the-conversation-app) · [Model card](MODEL_CARD.md) · [Architecture](ISL_Unified_Architecture.pdf) · [Adaption](adaption/README.md) · [Developer portfolio](https://github.com/VishwanathArchakMR)
 
 </div>
 
 ---
+
+## Run the conversation app
+
+[Download the project ZIP](https://github.com/VishwanathArchakMR/sign-model/archive/refs/heads/main.zip), extract it and open the folder containing `run.py`. On Windows with Python 3.12, double-click **Start.cmd**. On other platforms, run `python3 run.py`. The app opens at [127.0.0.1:8766](http://127.0.0.1:8766/). Stop it with Ctrl+C in the terminal.
+
+**Recorded mode** runs with Python 3.11 or 3.12 and no extra packages. It replays 12 held-out videos with the predictions saved in `model/test.json`. Try clip 19, then clip 02. Open **Compare with dataset label** to see a known mistake. Correct the wording, select a language and confirm. **Speak caption** requires an installed local voice in that language. The Hindi and Kannada wording is a draft and should be checked before use. Editing one language does not translate your changes into the others.
+
+**Model mode** runs the included CPU checkpoint on cached poses for the examples and extracts new landmarks for your own recordings. Install from the repository root on Windows with 64-bit Python 3.12.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\Start.cmd --model
+```
+
+On Linux, use `python3.12 -m venv .venv`, the same two pip commands with `.venv/bin/python` and then `.venv/bin/python run.py --model`. Keep the project folder intact. MediaPipe may download its heavy pose asset on the first new turn. No microphone is requested.
+
+- Choose **Open video** for a browser-decodable clip of one complete phrase, up to 10 seconds and 64 MiB. Or choose **Start camera**, check framing, then **Record turn** and **Finish turn**. Keep both hands and shoulders visible. Wait for review before starting the next turn.
+- The browser decodes the clip into up to 150 letterboxed 384 × 288 frames. These go to a loopback-only Python process in memory. Keep the tab visible. This sampling differs from the evaluation preprocessing. The published accuracy does not measure this camera workflow.
+- A partner can type or paste a complete reply, including mixed-language text. Only confirmed captions and manually submitted turns enter the history. Keep the last 50 turns in the tab, save a JSON copy with both participants’ permission, or clear the conversation. Clearing cannot remove downloaded files.
+- **Recorded results** and **Local model** identify the two modes. Neither approves signed replies. Dataset videos are for inspection, never for answering a partner.
+
+### Verify the build
+
+Run these commands from the project root. The browser test needs Playwright and Chrome with H.264 playback. Set `CHROMIUM` to the Chrome executable. The test uses fake camera input and checks frame transport independently of the trained model.
+
+```bash
+python -m unittest discover -s tests -v
+python checks/pose_test.py
+python checks/reproduce.py
+python -m pip install playwright
+CHROMIUM="$(command -v google-chrome)" python checks/browser.py
+```
+
+The unit tests need only Python. The pose and reproduction checks need NumPy and CPU PyTorch. The reproduction check compares eager and exported logits and verifies every prediction against the existing test report. With all model dependencies installed, run `python checks/new_turn.py` for a separate end-to-end smoke test on newly decoded clip 19. This may download the heavy MediaPipe asset. Use a separate signer-disjoint collection to assess new users.
 
 ## 01 / The mission
 
@@ -56,14 +92,15 @@ flowchart TD
     E --> F{Tracking adequate?}
     F -- No --> G[Request retake]
     F -- Yes --> H[Candidate phrase and user confirmation]
-    H -. Future integration .-> I[Multilingual captions and speech]
+    H --> I[Editable captions and optional local speech]
+    J --> N[Complete caption]
     J[Text or speech transcript] -. Planned .-> K[Adaption reply selector]
     K -. Proposed contract .-> L{Approved signed card?}
     L -- Yes --> M[Reviewed card playback]
-    L -- No --> N[Preserve original caption or clarify]
+    L -- No --> N
 ```
 
-The solid visual-recognition path reflects the included implementation; dotted paths represent planned integrations or the draft reply-selector workflow. No end-to-end speech or signed-card deployment is claimed.
+The local app supports manual turns and caption replies. The proposed Adaption selector still needs reviewed data and signed playback assets.
 
 ## 04 / Development status
 
@@ -76,7 +113,8 @@ The solid visual-recognition path reflects the included implementation; dotted p
 | English, Kannada and Hindi routing data | Requires fluent-language review |
 | Signed-card mappings and playback | Pending fluent ISL review |
 | Text-selector training, paired evaluation and export | Not completed |
-| Live camera turn segmentation and integrated speech pipeline | Not validated |
+| Camera and file input | Manual turns. Accuracy on new recordings remains unmeasured |
+| Caption review and speech | Editable English, Hindi and Kannada with optional local voices |
 
 ## 05 / Repository guide
 
