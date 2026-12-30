@@ -1,12 +1,13 @@
 """Extract the same landmark representation used at prediction time."""
 import argparse
 import csv
-from manifest import clip_path
-
-ROOT = Path(__file__).resolve().parent
+from zipfile import BadZipFile
 from pathlib import Path
 
+from manifest import clip_path
 from pose import read_pose, digest, save_pose
+
+ROOT = Path(__file__).resolve().parent
 
 
 def main():
@@ -29,7 +30,7 @@ def main():
         if out.exists():
             try:
                 read_pose(out, actual)
-            except (ValueError, KeyError, OSError):
+            except (ValueError, KeyError, OSError, BadZipFile):
                 pass
             else:
                 print(f"Cached {rel}", flush=True)

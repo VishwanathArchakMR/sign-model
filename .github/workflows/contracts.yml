@@ -1,4 +1,4 @@
-name: Sign routing and dataset contract tests
+name: Sign Model verification
 on:
   push:
     branches: [main]
@@ -30,3 +30,30 @@ jobs:
       - run: python checks/pose_test.py
       - run: python checks/reproduce.py
       - run: python ISL_Phrase_Model/ISL_Phrase_Model/evaluate.py
+      - name: Verify model preparation and CLI imports
+        run: |
+          python ISL_Phrase_Model/ISL_Phrase_Model/prepare.py --videos ISL-CSLTR_Six_Phrases
+          python ISL_Phrase_Model/ISL_Phrase_Model/predict.py --help
+          python ISL_Phrase_Model/ISL_Phrase_Model/train.py --help
+      - name: Exercise local-model session
+        run: |
+          python - <<'PY'
+          from conversation import Session
+          session = Session(live=True)
+          rows = [session.sample(k) for k in session.samples]
+          assert sum(r['candidate'] == r['expected'] for r in rows) == 9
+          PY
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: CHROMIUM="$(command -v google-chrome)" python checks/browser.py

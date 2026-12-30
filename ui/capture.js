@@ -25,6 +25,7 @@ class Capture {
       if (!this.stream) return
       this.record.hidden = true
       this.done.hidden = false
+      this.done.disabled = true
       this.reset('Recording… Finish when the phrase is complete.')
       this.collect()
       clearTimeout(this.deadline)
@@ -129,6 +130,7 @@ class Capture {
       this.ctx.fillRect(0, 0, width, height)
       this.ctx.drawImage(v, (width-w)/2, (height-h)/2, w, h)
       this.frames.push(this.ctx.getImageData(0, 0, width, height).data)
+      if (this.frames.length >= 3) this.done.disabled = false
       this.last = v.currentTime
     }
     this.handle = requestAnimationFrame(() => this.collect())
