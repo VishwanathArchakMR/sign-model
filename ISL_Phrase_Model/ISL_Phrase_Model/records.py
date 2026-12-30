@@ -1,6 +1,5 @@
-import csv
 from pathlib import Path
-from collections import Counter
+import manifest as splits
 from dataclasses import dataclass
 
 import numpy as np
@@ -19,31 +18,7 @@ class Clip:
 
 
 def load_rows(manifest, split_mode):
-    with Path(manifest).open(encoding="utf-8-sig", newline="") as file:
-        rows = list(csv.DictReader(file))
-    rows = [r for r in rows if r["split"] != "exclude"]
-    clips, hashes, signers = set(), set(), {}
-    for row in rows:
-        path = Path(row["clip"])
-        if path.is_absolute() or ".." in path.parts or row["clip"] in clips:
-            raise ValueError(f"Invalid or duplicate clip: {path}")
-        clips.add(row["clip"])
-        if row["label"] not in LABELS or row["split"] not in {"train","validation","test"}:
-            raise ValueError(f"Invalid label or split for {path}")
-        sha = row["sha256"].strip()
-        if len(sha) != 64 or sha in hashes:
-            raise ValueError(f"Missing or duplicate video digest: {path}")
-        hashes.add(sha)
-        signer = row["signer_id"].strip()
-        if split_mode == "signer" and not signer:
-            raise ValueError(f"Missing verified signer in {path}; use reviewed IDs or --split-mode clip.")
-        if signer and signers.setdefault(signer, row["split"]) != row["split"]:
-            raise ValueError(f"Signer {signer} appears in multiple splits")
-    for split in ("train", "validation", "test"):
-        counts = Counter(r["label"] for r in rows if r["split"] == split)
-        if set(counts) != set(LABELS):
-            raise ValueError(f"Every phrase needs representation in {split}: {counts}")
-    return rows
+    return splits.load_rows(manifest, split_mode, LABELS)
 
 
 def read_clips(rows, root, splits):

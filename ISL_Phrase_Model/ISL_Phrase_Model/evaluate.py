@@ -13,8 +13,8 @@ from records import load_rows, metrics, read_clips
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--model", type=Path, default=ROOT/"model"/"recognizer.pt")
-    p.add_argument("--manifest", type=Path, default=Path("data/pilot.csv"))
-    p.add_argument("--poses", type=Path, default=Path("poses"))
+    p.add_argument("--manifest", type=Path, default=ROOT/"data/pilot.csv")
+    p.add_argument("--poses", type=Path, default=ROOT/"poses")
     p.add_argument("--out", type=Path)
     p.add_argument("--device", default="auto", choices=["auto","cpu","cuda"])
     args = p.parse_args()

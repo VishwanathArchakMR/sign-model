@@ -8,8 +8,8 @@ from pathlib import Path
 import torch
 from torch.nn import functional as F
 
-from network import BASE_SHA256, LABELS, PhraseNet, cli_device, pretrained_encoder
-from pose import POSE_VERSION, digest
+from network import ROOT, BASE_SHA256, LABELS, PhraseNet, cli_device, pretrained_encoder
+from pose import POSE_VERSION
 from manifest import manifest_hash
 from records import load_rows, metrics, read_clips
 
@@ -96,8 +96,8 @@ def tune_last(model, trunks, ys, skipped_val, epochs):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--base", required=True, type=Path)
-    p.add_argument("--poses", type=Path, default=Path("poses"))
-    p.add_argument("--manifest", type=Path, default=Path("data/pilot.csv"))
+    p.add_argument("--poses", type=Path, default=ROOT/"poses")
+    p.add_argument("--manifest", type=Path, default=ROOT/"data/pilot.csv")
     p.add_argument("--split-mode", choices=["signer", "clip"], default="signer")
     p.add_argument("--out", type=Path, default=Path("runs/new"))
     p.add_argument("--head-epochs", type=int, default=80)

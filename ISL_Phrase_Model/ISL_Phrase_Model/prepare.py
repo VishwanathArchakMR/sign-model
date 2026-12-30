@@ -1,6 +1,9 @@
 """Extract the same landmark representation used at prediction time."""
 import argparse
 import csv
+from manifest import clip_path
+
+ROOT = Path(__file__).resolve().parent
 from pathlib import Path
 
 import numpy as np
@@ -10,15 +13,15 @@ from pose import POSE_VERSION, digest, save_pose
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--videos", type=Path, required=True)
-    parser.add_argument("--manifest", type=Path, default=Path("data/pilot.csv"))
-    parser.add_argument("--out", type=Path, default=Path("poses"))
+    parser.add_argument("--manifest", type=Path, default=ROOT/"data/pilot.csv")
+    parser.add_argument("--out", type=Path, default=ROOT/"poses")
     args = parser.parse_args()
     with args.manifest.open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
     for row in rows:
         if row["split"] == "exclude":
             continue
-        rel = Path(row["clip"])
+        rel = clip_path(row["clip"])
         video = args.videos / rel
         actual = digest(video)
         if row.get("sha256") and row["sha256"] != actual:
