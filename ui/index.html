@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign Model · Conversation</title>
+  <link rel="stylesheet" href="/app.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="bar">
+  <strong><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="#5845cc"/><path d="M9 23v-6m7 12V10m8 16V13m7 10v-6" fill="none" stroke="white" stroke-width="3.6" stroke-linecap="round"/></svg>Sign Model</strong>
+  <small id="mode">Connecting…</small>
+</div></header>
+<main>
+  <div class="intro">
+    <div><p class="kicker">INDIAN SIGN LANGUAGE</p><h1>Conversation</h1></div>
+    <details><summary>Six supported phrases</summary><ul id="phrases"></ul></details>
+  </div>
+  <section class="deck" aria-label="Sign to caption">
+    <article>
+      <div class="row"><h2>Signed turn</h2><label>Sample <select id="sample" aria-label="Sample clip"></select></label></div>
+      <video id="video" muted controls playsinline preload="auto" aria-label="Signed phrase"></video>
+      <div id="samples" class="row">
+        <button id="prev">← Previous</button><small id="position"></small><button id="next">Next →</button>
+      </div>
+      <p class="note">ISL-CSLTR research clips · <a href="https://doi.org/10.17632/kcmpdxky7p.1">Elakkiya R &amp; NATARAJAN B</a> · trimmed, muted and re-encoded under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source labels await review.</p>
+    </article>
+    <article class="review">
+      <h2>Review the phrase</h2>
+      <div class="result">
+        <p id="source" class="kicker">MODEL CANDIDATE</p>
+        <p id="candidate" role="status">Loading sample…</p>
+        <small id="quality"></small>
+      </div>
+      <details id="evidence"><summary>Compare with dataset label</summary><p id="truth"></p></details>
+      <label for="correction">Confirm or edit the wording</label>
+      <textarea id="correction" rows="2" maxlength="600" disabled></textarea>
+      <div class="row">
+        <button id="confirm" class="primary" disabled>Confirm caption</button>
+        <button id="discard" disabled>Discard</button>
+      </div>
+      <p class="note">This model always chooses from six phrases when tracking passes. It can be wrong even on a clear recording.</p>
+    </article>
+  </section>
+  <section class="output" aria-live="polite"><p class="kicker">CONFIRMED CAPTION</p>
+    <p id="caption">Your confirmed words will appear here.</p>
+  </section>
+  <p id="error" role="alert"></p>
+</main>
+</body>
+</html>
