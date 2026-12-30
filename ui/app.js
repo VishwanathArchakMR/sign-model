@@ -87,12 +87,8 @@ edit.oninput = () => {
 el('discard').onclick = () => reset('Discarded. Choose another turn.')
 el('confirm').onclick = () => {
   if (edit.disabled || !edit.value.trim()) return
-  stopVoice()
-  el('caption').lang = edit.lang
-  el('caption').textContent = edit.value
-  el('speak').disabled = false
+  display('Signer', edit.lang, edit.value)
   reset('Confirmed. Ready for your next turn.')
-  el('caption').scrollIntoView({block:'nearest'})
 }
 
 async function start() {
@@ -151,4 +147,69 @@ el('speak').onclick = () => {
   }
   el('stop').disabled = false
   window.speechSynthesis.speak(line)
+}
+
+const turns = []
+const message = el('message')
+function display(speaker, lang, text) {
+  stopVoice()
+  const turn = {speaker, lang, text}
+  turns.push(turn)
+  const history = el('history')
+  const row = document.createElement('li')
+  const title = document.createElement('b')
+  title.textContent = speaker
+  const body = document.createElement('p')
+  body.lang = lang
+  body.dir = 'auto'
+  body.textContent = text
+  row.append(title, body)
+  history.append(row)
+  if (turns.length > 50) {
+    turns.shift()
+    history.firstElementChild.remove()
+  }
+  history.scrollTop = history.scrollHeight
+  el('speaker').textContent = speaker.toUpperCase() + ' · CONFIRMED CAPTION'
+  el('caption').lang = lang
+  el('caption').dir = 'auto'
+  el('caption').textContent = text
+  el('speak').disabled = lang === 'und'
+  el('save').disabled = el('clear').disabled = false
+  el('caption').scrollIntoView({block:'nearest'})
+}
+message.oninput = () => {
+  el('send').disabled = el('manual').disabled = !message.value.trim()
+}
+function manual(speaker) {
+  if (!message.value.trim()) return
+  display(speaker, el('replyLanguage').value, message.value)
+  message.value = ''
+  message.oninput()
+}
+el('reply').onsubmit = event => {
+  event.preventDefault()
+  manual('Partner')
+}
+el('manual').onclick = () => manual('Signer')
+el('save').onclick = () => {
+  const url = URL.createObjectURL(new Blob([JSON.stringify(turns, null, 2)], {type:'application/json'}))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'confirmed-turns.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
+el('clear').onclick = () => {
+  stopVoice()
+  capture?.clear()
+  reset('Choose a new turn.')
+  turns.length = 0
+  message.value = ''
+  message.oninput()
+  el('history').replaceChildren()
+  el('caption').textContent = 'Your confirmed words will appear here.'
+  el('caption').lang = 'en'
+  el('speaker').textContent = 'CONFIRMED CAPTION'
+  el('save').disabled = el('clear').disabled = el('speak').disabled = true
 }

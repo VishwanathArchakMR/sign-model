@@ -59,10 +59,38 @@
       <p class="note">This model always chooses from six phrases when tracking passes. It can be wrong even on a clear recording.</p>
     </article>
   </section>
-  <section class="output" aria-live="polite"><p class="kicker">CONFIRMED CAPTION</p>
+  <section class="output" aria-live="polite"><p class="kicker" id="speaker">CONFIRMED CAPTION</p>
     <p id="caption">Your confirmed words will appear here.</p>
     <div class="speech"><button id="speak" disabled>Speak caption</button>
       <button id="stop" disabled>Stop</button><span id="voice" role="status"></span></div>
+  </section>
+  <section class="deck reply" aria-label="Caption conversation">
+    <article>
+      <h2>Write a reply</h2>
+      <p class="note">Type or paste a transcript. The whole message stays visible. No signed playback has been approved.</p>
+      <form id="reply">
+        <div class="row"><label for="message">Full caption</label>
+          <select id="replyLanguage" aria-label="Reply language">
+            <option value="en">English</option><option value="kn">ಕನ್ನಡ</option>
+            <option value="hi">हिन्दी</option><option value="und">Mixed or other</option>
+          </select>
+        </div>
+        <textarea id="message" maxlength="3000" rows="3" required></textarea>
+        <div class="row">
+          <button class="primary" id="send" disabled>Show reply</button>
+          <button id="manual" type="button" disabled>Show as signer</button>
+        </div>
+      </form>
+    </article>
+    <article>
+      <h2>Conversation history</h2>
+      <p class="note">Last 50 turns in this tab. Refresh to start over. Save only with both participants’ permission.</p>
+      <ol id="history" aria-label="Confirmed turns"></ol>
+      <div class="row">
+        <button id="save" disabled>Save transcript</button>
+        <button id="clear" disabled>Clear conversation</button>
+      </div>
+    </article>
   </section>
   <p id="error" role="alert"></p>
 </main>
