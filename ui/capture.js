@@ -17,11 +17,58 @@ class Capture {
       event.target.value = ''
       if (file) this.open(file)
     }
+    this.camera = document.getElementById('camera')
+    this.record = document.getElementById('record')
+    this.done = document.getElementById('finish')
+    this.camera.onclick = () => this.preview()
+    this.record.onclick = () => {
+      if (!this.stream) return
+      this.record.hidden = true
+      this.done.hidden = false
+      this.reset('Recording… Finish when the phrase is complete.')
+      this.collect()
+      clearTimeout(this.deadline)
+      this.deadline = setTimeout(() => this.finish(), 10000)
+    }
+    this.done.onclick = () => this.finish()
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && (this.stream || this.camera.hidden)) this.fail('Camera closed.')
+    })
     document.getElementById('cancel').onclick = () => this.fail('Turn cancelled.')
     window.addEventListener('pagehide', () => this.clear())
   }
 
+  async preview() {
+    this.clear()
+    this.reset('Waiting for camera permission…')
+    this.camera.hidden = true
+    document.getElementById('cancel').hidden = false
+    const generation = this.generation
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({video:true, audio:false})
+      if (generation !== this.generation) {
+        stream.getTracks().forEach(track => track.stop())
+        return
+      }
+      this.stream = stream
+      this.video.controls = false
+      this.video.srcObject = stream
+      this.deadline = setTimeout(() => this.fail('Preview timed out.'), 60000)
+      await this.video.play()
+      if (generation !== this.generation) return
+      this.record.hidden = false
+      this.reset('Keep both hands and shoulders in view. Press Record turn when ready.')
+    } catch {
+      if (generation === this.generation) this.fail('Camera unavailable. Allow access or open a file.')
+    }
+  }
+
   stop() {
+    this.stream?.getTracks().forEach(track => track.stop())
+    if (this.stream) this.video.srcObject = null
+    this.stream = null
+    this.camera.hidden = false
+    this.record.hidden = this.done.hidden = true
     clearTimeout(this.deadline)
     cancelAnimationFrame(this.handle)
     this.video.onended = this.video.onerror = this.video.onloadedmetadata = null
