@@ -8,9 +8,20 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ISL_Phrase_Model/ISL_Phrase_Model"))
 import pose
+import frames
 
 
 class CacheTests(unittest.TestCase):
+    def test_rgba_sequence(self):
+        for size in (0, 2 * frames.FRAME_BYTES, 3 * frames.FRAME_BYTES + 1, 151 * frames.FRAME_BYTES):
+            with self.assertRaises(ValueError):
+                frames.count_frames(size)
+        data = bytes([1, 2, 3, 255]) * (3 * frames.WIDTH * frames.HEIGHT)
+        output = list(frames.rgb_frames(data))
+        self.assertEqual(len(output), 3)
+        self.assertEqual(output[0][0, 0].tolist(), [1, 2, 3])
+        self.assertTrue(output[0].flags.c_contiguous)
+
     def test_tracking_contract(self):
         with tempfile.TemporaryDirectory() as d:
             path = Path(d) / "cache.npz"

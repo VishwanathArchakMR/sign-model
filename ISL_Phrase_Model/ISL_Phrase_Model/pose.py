@@ -16,35 +16,46 @@ def digest(path):
 
 def extract(path):
     import cv2
-    import mediapipe as mp
-    if mp.__version__ != "0.10.21":
-        raise ValueError("Install the pinned MediaPipe version from requirements.txt.")
     cap = cv2.VideoCapture(str(path))
-    xy, tracked = [], []
+
+    def frames():
+        while True:
+            ok, frame = cap.read()
+            if not ok:
+                return
+            yield cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+
     try:
         if not cap.isOpened():
             raise ValueError(f"Could not open video {path}")
-        with mp.solutions.holistic.Holistic(static_image_mode=False, model_complexity=2) as detector:
-            while True:
-                ok, frame = cap.read()
-                if not ok:
-                    break
-                rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
-                rgb.flags.writeable = False
-                result = detector.process(rgb)
-                points = np.zeros((75, 2), dtype=np.float32)
-                parts = (result.pose_landmarks, result.left_hand_landmarks, result.right_hand_landmarks)
-                for start, part in zip((0, 33, 54), parts):
-                    if part is not None:
-                        points[start:start+len(part.landmark)] = [(p.x, p.y) for p in part.landmark]
-                xy.append(points[JOINTS])
-                shoulders_visible = parts[0] is not None and min(
-                    parts[0].landmark[i].visibility for i in (11, 12)) >= 0.5
-                tracked.append(shoulders_visible and any(p is not None for p in parts[1:]))
+        return extract_rgb(frames())
     finally:
         cap.release()
+
+
+def extract_rgb(frames):
+    """Process an ordered RGB sequence with fresh tracking state per turn."""
+    import mediapipe as mp
+    if mp.__version__ != "0.10.21":
+        raise ValueError("Install the pinned MediaPipe version from requirements.txt.")
+    xy, tracked = [], []
+    with mp.solutions.holistic.Holistic(static_image_mode=False, model_complexity=2) as detector:
+        for rgb in frames:
+            if rgb.ndim != 3 or rgb.shape[-1] != 3 or rgb.dtype != np.uint8:
+                raise ValueError("Expected RGB8 frames")
+            rgb.flags.writeable = False
+            result = detector.process(rgb)
+            points = np.zeros((75, 2), dtype=np.float32)
+            parts = (result.pose_landmarks, result.left_hand_landmarks, result.right_hand_landmarks)
+            for start, part in zip((0, 33, 54), parts):
+                if part is not None:
+                    points[start:start+len(part.landmark)] = [(p.x, p.y) for p in part.landmark]
+            xy.append(points[JOINTS])
+            shoulders_visible = parts[0] is not None and min(
+                parts[0].landmark[i].visibility for i in (11, 12)) >= 0.5
+            tracked.append(shoulders_visible and any(p is not None for p in parts[1:]))
     if not xy:
-        raise ValueError(f"No decodable frames in {path}")
+        raise ValueError("No decodable frames")
     return np.stack(xy), np.array(tracked, dtype=bool)
 
 
