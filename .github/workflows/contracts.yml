@@ -13,3 +13,20 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m unittest discover -s tests -v
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install numpy==1.26.4
+      - run: python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+      - run: python checks/pose_test.py
+      - run: python checks/reproduce.py
+      - run: python ISL_Phrase_Model/ISL_Phrase_Model/evaluate.py
