@@ -6,8 +6,7 @@ from manifest import clip_path
 ROOT = Path(__file__).resolve().parent
 from pathlib import Path
 
-import numpy as np
-from pose import POSE_VERSION, digest, save_pose
+from pose import read_pose, digest, save_pose
 
 
 def main():
@@ -28,10 +27,13 @@ def main():
             raise ValueError(f"Video differs from manifest: {rel}")
         out = args.out / rel.with_suffix(".npz")
         if out.exists():
-            with np.load(out, allow_pickle=False) as old:
-                if str(old["version"]) == POSE_VERSION and str(old["video_sha256"]) == actual:
-                    print(f"Cached {rel}", flush=True)
-                    continue
+            try:
+                read_pose(out, actual)
+            except (ValueError, KeyError, OSError):
+                pass
+            else:
+                print(f"Cached {rel}", flush=True)
+                continue
         frames, tracked = save_pose(video, out)
         print(f"{rel}  {tracked}/{frames} frames with a visible hand and shoulders", flush=True)
 

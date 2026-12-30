@@ -63,6 +63,19 @@ def normalize(xy):
     return np.ascontiguousarray(xy.transpose(2, 0, 1), dtype=np.float32)
 
 
+def read_pose(path, sha256):
+    """Check cache provenance and array contracts even for rejected clips."""
+    with np.load(path, allow_pickle=False) as data:
+        if str(data["version"]) != POSE_VERSION or str(data["video_sha256"]) != sha256:
+            raise ValueError(f"Stale cache for {path}. Rerun prepare.py")
+        xy, tracked = data["xy"], data["tracked"]
+    if (tracked.ndim != 1 or xy.dtype != np.float32 or xy.shape != (len(tracked), 27, 2)
+            or not len(tracked) or not np.isfinite(xy).all()
+            or tracked.dtype != np.bool_):
+        raise ValueError(f"Invalid pose or tracking data in {path}")
+    return xy, tracked
+
+
 def save_pose(video, output):
     from tempfile import NamedTemporaryFile
     output = Path(output)

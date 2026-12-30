@@ -6,7 +6,7 @@ import numpy as np
 import torch
 
 from network import LABELS
-from pose import POSE_VERSION, normalize, usable
+from pose import read_pose, normalize, usable
 
 
 @dataclass
@@ -27,13 +27,8 @@ def read_clips(rows, root, splits):
         if row["split"] not in splits:
             continue
         path = Path(root) / Path(row["clip"]).with_suffix(".npz")
-        with np.load(path, allow_pickle=False) as d:
-            if str(d["version"]) != POSE_VERSION or str(d["video_sha256"]) != row["sha256"]:
-                raise ValueError(f"Stale cache for {row['clip']}; rerun prepare.py")
-            xy, tracked = d["xy"], d["tracked"]
-            if tracked.shape != (len(xy),):
-                raise ValueError(f"Invalid tracking data in {path}")
-            pose = torch.from_numpy(normalize(xy)).unsqueeze(0) if usable(tracked) else None
+        xy, tracked = read_pose(path, row["sha256"])
+        pose = torch.from_numpy(normalize(xy)).unsqueeze(0) if usable(tracked) else None
         clips.append(Clip(row["clip"], LABELS.index(row["label"]), row["split"], pose))
     return clips
 
