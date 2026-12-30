@@ -10,7 +10,8 @@ import webbrowser
 from conversation import ROOT, Session
 from frames import count_frames, WIDTH, HEIGHT, MAX_FRAMES
 
-ASSETS = {"/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
+ASSETS = {"/capture.js": ("capture.js", "text/javascript"),
+          "/": ("index.html", "text/html"), "/app.css": ("app.css", "text/css"),
           "/app.js": ("app.js", "text/javascript")}
 
 

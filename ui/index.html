@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Sign Model · Conversation</title>
   <link rel="stylesheet" href="/app.css">
+  <script defer src="/capture.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
@@ -24,6 +25,14 @@
       <div id="samples" class="row">
         <button id="prev">← Previous</button><small id="position"></small><button id="next">Next →</button>
       </div>
+      <div id="tools" hidden>
+        <div class="row">
+          <label class="upload">Open video<input type="file" accept="video/*" id="file"></label>
+          <button id="cancel" hidden>Cancel</button>
+        </div>
+        <p class="note">One complete phrase, up to 10 seconds. Only use video you have permission to process. Frames go to the local model on this computer.</p>
+      </div>
+      <p id="modeHelp" class="note">For your own video, install the model dependencies and start with <code>python run.py --model</code>.</p>
       <p class="note">ISL-CSLTR research clips · <a href="https://doi.org/10.17632/kcmpdxky7p.1">Elakkiya R &amp; NATARAJAN B</a> · trimmed, muted and re-encoded under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Source labels await review.</p>
     </article>
     <article class="review">

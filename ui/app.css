@@ -49,3 +49,7 @@ details p{margin:8px 0}
   button,select{padding:10px 11px;min-height:44px}
   .row{gap:7px}
 }
+#tools{border-top:1px solid var(--line);padding-top:15px;margin-top:15px}
+.upload{position:relative;overflow:hidden;padding:10px 14px;border-radius:10px;color:var(--accent);background:var(--lavender);cursor:pointer}
+.upload input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.upload:focus-within{outline:3px solid var(--accent)}

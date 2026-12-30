@@ -3,7 +3,7 @@ const el = id => document.getElementById(id)
 const video = el('video')
 const sample = el('sample')
 const edit = el('correction')
-let config, revision = 0
+let config, capture, revision = 0
 
 async function request(path, options) {
   const response = await fetch(path, options)
@@ -48,6 +48,7 @@ function review(result) {
 }
 
 async function load() {
+  capture?.clear()
   const current = reset('Loading sample…')
   const key = sample.value
   video.src = '/video/' + key
@@ -78,6 +79,19 @@ el('confirm').onclick = () => {
 
 async function start() {
   config = await request('/config')
+  if (config.live) {
+    el('tools').hidden = false
+    el('modeHelp').hidden = true
+    capture = new Capture(video, config, async payload => {
+      const current = reset('Recognizing this turn…')
+      try {
+        const result = await request('/recognize', {method:'POST', body:payload})
+        if (current === revision) review(result)
+      } catch (err) {
+        if (current === revision) { reset('Turn unavailable'); error(err.message) }
+      }
+    }, reset, error)
+  }
   el('mode').textContent = config.live ? 'Local model' : 'Recorded results'
   for (const text of Object.values(config.phrases)) {
     const item = document.createElement('li')
