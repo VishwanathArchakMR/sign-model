@@ -46,7 +46,11 @@
         <small id="quality"></small>
       </div>
       <details id="evidence"><summary>Compare with dataset label</summary><p id="truth"></p></details>
-      <label for="correction">Confirm or edit the wording</label>
+      <div class="row"><label for="correction">Confirm or edit</label>
+        <select id="language" aria-label="Caption language">
+          <option value="en">English</option><option value="hi">हिन्दी</option><option value="kn">ಕನ್ನಡ</option>
+        </select></div>
+      <small>Draft translations need fluent review. Check wording and grammatical gender.</small>
       <textarea id="correction" rows="2" maxlength="600" disabled></textarea>
       <div class="row">
         <button id="confirm" class="primary" disabled>Confirm caption</button>
@@ -57,6 +61,8 @@
   </section>
   <section class="output" aria-live="polite"><p class="kicker">CONFIRMED CAPTION</p>
     <p id="caption">Your confirmed words will appear here.</p>
+    <div class="speech"><button id="speak" disabled>Speak caption</button>
+      <button id="stop" disabled>Stop</button><span id="voice" role="status"></span></div>
   </section>
   <p id="error" role="alert"></p>
 </main>

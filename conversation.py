@@ -17,6 +17,11 @@ from manifest import load_rows, verify_manifest
 class Session:
     def __init__(self, live=False):
         self.phrases = {c["id"]: c["captions"]["en"] for c in catalogue()["cards"]}
+        self.drafts = json.loads((ROOT / "ui/drafts.json").read_text(encoding="utf-8"))
+        if (set(self.drafts) != set(self.phrases) or any(
+                set(pair) != {"kn", "hi"} or not all(isinstance(s, str) and s.strip() for s in pair.values())
+                for pair in self.drafts.values())):
+            raise ValueError("Missing draft translation")
         visual_ids = {s["visual_phrase_id"] for s in mapping()["signs"]}
         report = json.loads((MODEL / "model/test.json").read_text(encoding="utf-8"))
         if set(self.phrases) != visual_ids or list(self.phrases) != report["labels"]:
@@ -45,7 +50,7 @@ class Session:
             verify_manifest(manifest, self.engine.metadata["manifest_sha256"])
 
     def describe(self):
-        return {"phrases": self.phrases, "samples": list(self.samples),
+        return {"phrases": self.phrases, "drafts": self.drafts, "samples": list(self.samples),
                 "live": self.engine is not None}
 
     def video(self, key):
